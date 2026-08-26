@@ -16,6 +16,13 @@ def auth_headers():
     return {"X-API-Key": token}
 
 
+@pytest.fixture(autouse=True)
+def interactive_instance_control_mode():
+    """Keep broker policy tests independent of the host/container profile."""
+    with patch("api.core.broker.get_instance_control_mode", return_value="hybrid"):
+        yield
+
+
 @pytest.mark.anyio
 async def test_policy_default_mode(auth_headers):
     """Test that default mode is USER in interactive session."""
