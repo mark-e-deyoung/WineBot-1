@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir \
     -r /tmp/requirements-rel.txt \
     -r /tmp/requirements-devtest.txt \
     -r /tmp/requirements-e2e.txt \
-    ruff \
+    ruff==0.11.13 \
     mypy \
     types-requests
 
