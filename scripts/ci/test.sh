@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 echo "--- Running Unit Tests ---"
-pytest \
+python3 -m pytest \
   tests/test_api.py \
   tests/test_api_contracts.py \
   tests/test_conformance_openapi.py \

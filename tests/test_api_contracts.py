@@ -344,20 +344,21 @@ def test_control_mode_endpoints_contract(tmp_path):
             with patch(
                 "api.routers.control.read_session_dir", return_value="/tmp/not-active"
             ):
-                get_res = client.get("/control/mode", headers=_auth())
-                set_instance_res = client.post(
-                    "/control/mode",
-                    json={"mode": "hybrid"},
-                    headers=_auth(),
-                )
-                set_session_res = client.post(
-                    "/sessions/session-1/control/mode?allow_inactive=true",
-                    json={"mode": "human-only"},
-                    headers=_auth(),
-                )
-                get_session_res = client.get(
-                    "/sessions/session-1/control/mode", headers=_auth()
-                )
+                with patch("api.routers.control.write_instance_control_mode"):
+                    get_res = client.get("/control/mode", headers=_auth())
+                    set_instance_res = client.post(
+                        "/control/mode",
+                        json={"mode": "hybrid"},
+                        headers=_auth(),
+                    )
+                    set_session_res = client.post(
+                        "/sessions/session-1/control/mode?allow_inactive=true",
+                        json={"mode": "human-only"},
+                        headers=_auth(),
+                    )
+                    get_session_res = client.get(
+                        "/sessions/session-1/control/mode", headers=_auth()
+                    )
     assert get_res.status_code == 200
     assert set_instance_res.status_code == 200
     assert set_session_res.status_code == 200
